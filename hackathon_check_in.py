@@ -1,0 +1,106 @@
+# Diane Hsieh 
+# AM 
+
+workshops = ("Game Design", "AI Chatbots", "Robotics")
+
+registrations = {
+    "maya": "Game Design",
+    "jordan": "AI Chatbots",
+    "alex": "Robotics",
+    "sam": "Game Design",
+    "taylor": "AI Chatbots"
+}
+
+checked_in = set()
+
+def main_menu(): 
+
+    print() 
+    print("========== HACKATHON CHECK-IN ==========")
+    print() 
+    print("1. View Workshops")
+    print("2. Look Up a Registration ")
+    print("3. Check In a Student")
+    print("4. View Attendance Report")
+    print("5. Remove One Check-In")
+    print("6. Clear All Check-Ins")
+    print("7. Register a New Student")
+    print("8. Change a Student's Workshop")
+    print("9. View Check-Ins for One Workshop")
+    print("10. Exit")
+    print() 
+    menu_choice = (input("Enter your choice: ").strip)
+    return menu_choice
+menu_choice = main_menu()
+
+def valid_menu_choice(menu_choice): 
+    while menu_choice != "1" or "2" or "3" or "4" or "5" or "6" or "7" or "8" or "9" or "10": 
+        print("Invalid choice")
+        menu_choice = main_menu()
+    return menu_choice
+
+choice = valid_menu_choice(menu_choice)
+
+def view_workshops(workshops): 
+    for i, workshop in enumerate(workshops): 
+        print(f"{i + 1}.workshop")
+
+def look_up_a_registration(registrations): 
+    print() 
+    in_registration = False 
+    question_name = ((input("Enter name: ").lower()).strip())
+
+    if question_name == "": 
+        print("Empty. Invalid ")
+        question_name = ((input("Enter name: ").lower()).strip())
+
+    for name in registrations(): 
+        if name == question_name: 
+            print(f"Workshop: {registrations[name]}")
+            in_registration = True 
+
+    if in_registration == False: 
+        print("Invalid name")
+
+def check_in_a_student(registrations): 
+    print() 
+    in_registration = False 
+    question_name = ((input("Enter name: ").lower()).strip())
+
+    if question_name == "": 
+        print("Empty. Invalid ")
+        question_name = ((input("Enter name: ").lower()).strip())
+    
+    for name in registrations(): 
+        if name == question_name: 
+            if name in checked_in: 
+                print("This student is already checked in.")
+            else: 
+                checked_in.add(question_name)
+                print("Student is now checked in.")
+            in_registration = True 
+    
+    if in_registration == False: 
+        print("Student not found ")
+
+def view_attendance_report(registrations, checked_in): 
+    registrations_set = set(registrations_set)
+    length_registrations = len(registrations)
+    length_checked_in = len(checked_in)
+    set_difference = registrations_set.difference(checked_in)
+    missing_students = len(set_difference)
+    sorted_set_difference = sorted(set_difference)
+
+    print() 
+    print("========== ATTENDANCE REPORT ==========")
+    print("Registered students:", length_registrations)
+    print("Checked In:", length_checked_in)
+    print("Still waiting for:", missing_students)
+    print() 
+    if missing_students == 0: 
+        print("Everyone is checked in!")
+    else: 
+        print(sorted_set_difference)
+
+def remove_one_check_in(checked_in): 
+    print()
