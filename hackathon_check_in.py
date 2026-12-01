@@ -29,12 +29,14 @@ def main_menu():
     print("9. View Check-Ins for One Workshop")
     print("10. Exit")
     print() 
-    menu_choice = (input("Enter your choice: ").strip)
+    menu_choice = (input("Enter your choice: ").strip())
     return menu_choice
 menu_choice = main_menu()
 
+
 def valid_menu_choice(menu_choice): 
-    while menu_choice != "1" or "2" or "3" or "4" or "5" or "6" or "7" or "8" or "9" or "10": 
+    valid_choice = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    while menu_choice not in valid_choice: 
         print("Invalid choice")
         menu_choice = main_menu()
     return menu_choice
